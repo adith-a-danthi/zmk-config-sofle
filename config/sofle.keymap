@@ -9,10 +9,13 @@
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/ext_power.h>
 
+// The highest active layer wins, so the order matters.
 #define BASE 0
-#define LOWER 1
-#define RAISE 2
-#define ADJUST 3
+#define WIN 1
+#define LOWER 2
+#define RAISE 3
+#define RAISE_WIN 4
+#define ADJUST 5
 
 / {
 
@@ -23,21 +26,27 @@
             if-layers = <LOWER RAISE>;
             then-layer = <ADJUST>;
         };
+
+        // In Windows mode, raise also activates the Windows shortcuts
+        raise_win_layer {
+            if-layers = <WIN RAISE>;
+            then-layer = <RAISE_WIN>;
+        };
     };
 
     keymap {
         compatible = "zmk,keymap";
 
         default_layer {
-            display-name = "default";
+            display-name = "mac";
 // ------------------------------------------------------------------------------------------------------------
-// |  ESC  |  1  |  2  |  3   |  4   |  5   |                   |  6   |  7    |  8    |  9   |   0   | S+G+S |
+// |  ESC  |  1  |  2  |  3   |  4   |  5   |                   |  6   |  7    |  8    |  9   |   0   | S+G+2 |
 // |  TAB  |  Q  |  W  |  E   |  R   |  T   |                   |  Y   |  U    |  I    |  O   |   P   | BKSPC |
 // | CTRL  |  A  |  S  |  D   |  F   |  G   |                   |  H   |  J    |  K    |  L   |   ;   |   '   |
 // | SHIFT |  Z  |  X  |  C   |  V   |  B   |  MUTE  |  | PLAY  |  N   |  M    |  ,    |  .   |   /   | SHIFT |
 //               | CAPS | ALT | GUI  | LOWER|  SPACE |  | SPACE | RAISE| ENTER | ALT   | GUI  |
             bindings = <
-&kp ESC   &kp N1 &kp N2   &kp N3   &kp N4   &kp N5                         &kp N6    &kp N7  &kp N8    &kp N9   &kp N0   &kp LS(LG(S))
+&kp ESC   &kp N1 &kp N2   &kp N3   &kp N4   &kp N5                         &kp N6    &kp N7  &kp N8    &kp N9   &kp N0   &kp LS(LG(N2))
 &kp TAB   &kp Q  &kp W    &kp E    &kp R    &kp T                          &kp Y     &kp U   &kp I     &kp O    &kp P    &kp BSPC
 &kp LCTRL &kp A  &kp S    &kp D    &kp F    &kp G                          &kp H     &kp J   &kp K     &kp L    &kp SEMI &kp SQT
 &kp LSHFT &kp Z  &kp X    &kp C    &kp V    &kp B     &kp C_MUTE &kp C_PP  &kp N     &kp M   &kp COMMA &kp DOT  &kp FSLH &kp RSHFT
@@ -45,6 +54,24 @@
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp C_BRI_UP C_BRI_DN>;
+        };
+
+        // Windows mode, toggled from the adjust layer. Everything else falls through to the base layer.
+        win_layer {
+            display-name = "win";
+// ------------------------------------------------------------------------------------------------------------
+// |       |     |     |      |      |      |                   |      |       |       |      |       | S+G+S |
+// |       |     |     |      |      |      |                   |      |       |       |      |       |       |
+// |       |     |     |      |      |      |                   |      |       |       |      |       |       |
+// |       |     |     |      |      |      |        |  |       |      |       |       |      |       |       |
+//               |     |      |      |      |        |  |       |      |       |       |      |
+            bindings = <
+&trans &trans &trans &trans &trans &trans               &trans &trans &trans &trans &trans &kp LS(LG(S))
+&trans &trans &trans &trans &trans &trans               &trans &trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans &trans               &trans &trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
+              &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
+            >;
         };
 
         lower_layer {
@@ -71,33 +98,51 @@
             display-name = "raise";
 // ------------------------------------------------------------------------------------------------------------
 // |       | BT1  | BT2  |  BT3  |  BT4  |  BT5 |                |      |      |       |      |       |        |
-// |       | INS  | PSCR | MENU  | HOME  |      |                | PGUP | C+<- |   ^   | C+-> |       | C+BKSP |
-// |       | ALT  | CTRL | SHIFT | END   | CAPS |                | PGDN |   <- |   v   |  ->  |  DEL  | BKSPC  |
-// |       | UNDO | CUT  | COPY  | PASTE |      |      |  |      |      | PREV | PLAY  | NEXT |       |        |
+// |       | INS  | PSCR | MENU  | G+<-  |      |                | PGUP | A+<- |   ^   | A+-> |       | A+BKSP |
+// |       | ALT  | CTRL | SHIFT | G+->  | CAPS |                | PGDN |   <- |   v   |  ->  |  DEL  | BKSPC  |
+// |       | G+Z  | G+X  | G+C   | G+V   |      |      |  |      |      | PREV | PLAY  | NEXT |       |        |
 //                |      |       |       |      |      |  |      |      |      |       |      |
             bindings = <
-&trans &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4               &trans    &trans       &trans   &trans        &trans  &trans
-&trans &kp INS      &kp PSCRN    &kp K_CMENU  &kp HOME     &trans                     &kp PG_UP &kp LC(LEFT) &kp UP   &kp LC(RIGHT) &trans  &kp LC(BSPC)
-&trans &kp LALT     &kp LCTRL    &kp LSHFT    &kp END      &kp CLCK                   &kp PG_DN &kp LEFT     &kp DOWN &kp RIGHT     &kp DEL &kp BSPC
-&trans &kp K_UNDO   &kp K_CUT    &kp K_COPY   &kp K_PASTE  &trans       &trans &trans &trans    &kp C_PREV   &kp C_PP &kp C_NEXT    &trans  &trans
-                    &trans       &trans       &trans       &trans       &trans &trans &trans    &trans       &trans   &trans
+&trans &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3  &bt BT_SEL 4               &trans    &trans       &trans   &trans        &trans  &trans
+&trans &kp INS      &kp PSCRN    &kp K_CMENU  &kp LG(LEFT)  &trans                     &kp PG_UP &kp LA(LEFT) &kp UP   &kp LA(RIGHT) &trans  &kp LA(BSPC)
+&trans &kp LALT     &kp LCTRL    &kp LSHFT    &kp LG(RIGHT) &kp CLCK                   &kp PG_DN &kp LEFT     &kp DOWN &kp RIGHT     &kp DEL &kp BSPC
+&trans &kp LG(Z)    &kp LG(X)    &kp LG(C)    &kp LG(V)     &trans       &trans &trans &trans    &kp C_PREV   &kp C_PP &kp C_NEXT    &trans  &trans
+                    &trans       &trans       &trans        &trans       &trans &trans &trans    &trans       &trans   &trans
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;
+        };
+
+        // Windows versions of the raise shortcuts. Everything else falls through to raise.
+        raise_win_layer {
+            display-name = "raise win";
+// ------------------------------------------------------------------------------------------------------------
+// |       |      |      |       |       |      |                |      |      |       |      |       |        |
+// |       |      |      |       | HOME  |      |                |      | C+<- |       | C+-> |       | C+BKSP |
+// |       |      |      |       | END   |      |                |      |      |       |      |       |        |
+// |       | C+Z  | C+X  | C+C   | C+V   |      |      |  |      |      |      |       |      |       |        |
+//                |      |       |       |      |      |  |      |      |      |       |      |
+            bindings = <
+&trans &trans    &trans    &trans    &trans    &trans               &trans &trans       &trans &trans        &trans &trans
+&trans &trans    &trans    &trans    &kp HOME  &trans               &trans &kp LC(LEFT) &trans &kp LC(RIGHT) &trans &kp LC(BSPC)
+&trans &trans    &trans    &trans    &kp END   &trans               &trans &trans       &trans &trans        &trans &trans
+&trans &kp LC(Z) &kp LC(X) &kp LC(C) &kp LC(V) &trans &trans &trans &trans &trans       &trans &trans        &trans &trans
+                 &trans    &trans    &trans    &trans &trans &trans &trans &trans       &trans &trans
+            >;
         };
 
         adjust_layer {
 // ------------------------------------------------------------------------------------------------------------
 // CAG+x sends Ctrl+Alt+Gui+x
 // | BTCLR  |  BT1  |  BT2  |  BT3  |  BT4  |  BT5  |                 |       |       |       |       |       | BOOT |
-// | EXTPWR | CAG+Q | CAG+W | CAG+E | CAG+R | CAG+T |                 | CAG+Y | CAG+U | CAG+I | CAG+O | CAG+P |      |
+// | EXTPWR | CAG+Q | CAG+W | CAG+E | CAG+R | CAG+T |                 | CAG+Y | CAG+U | CAG+I | CAG+O | CAG+P | WIN  |
 // | BOOT   | CAG+A | CAG+S | CAG+D | CAG+F | CAG+G |                 | CAG+H | CAG+J | CAG+K | CAG+L |       |      |
 // |        | CAG+Z | CAG+X | CAG+C | CAG+V | CAG+B |         | |     | CAG+N | CAG+M |       |       |       |      |
 //                  |       |       |       |       |         | |     |       |       |       |       |
             display-name = "adjust";
             bindings = <
 &bt BT_CLR        &bt BT_SEL 0      &bt BT_SEL 1      &bt BT_SEL 2      &bt BT_SEL 3      &bt BT_SEL 4                            &none             &none             &none             &none             &none             &bootloader
-&ext_power EP_TOG &kp LC(LA(LG(Q))) &kp LC(LA(LG(W))) &kp LC(LA(LG(E))) &kp LC(LA(LG(R))) &kp LC(LA(LG(T)))                       &kp LC(LA(LG(Y))) &kp LC(LA(LG(U))) &kp LC(LA(LG(I))) &kp LC(LA(LG(O))) &kp LC(LA(LG(P))) &none
+&ext_power EP_TOG &kp LC(LA(LG(Q))) &kp LC(LA(LG(W))) &kp LC(LA(LG(E))) &kp LC(LA(LG(R))) &kp LC(LA(LG(T)))                       &kp LC(LA(LG(Y))) &kp LC(LA(LG(U))) &kp LC(LA(LG(I))) &kp LC(LA(LG(O))) &kp LC(LA(LG(P))) &tog WIN
 &bootloader       &kp LC(LA(LG(A))) &kp LC(LA(LG(S))) &kp LC(LA(LG(D))) &kp LC(LA(LG(F))) &kp LC(LA(LG(G)))                       &kp LC(LA(LG(H))) &kp LC(LA(LG(J))) &kp LC(LA(LG(K))) &kp LC(LA(LG(L))) &none             &none
 &trans            &kp LC(LA(LG(Z))) &kp LC(LA(LG(X))) &kp LC(LA(LG(C))) &kp LC(LA(LG(V))) &kp LC(LA(LG(B))) &none           &none &kp LC(LA(LG(N))) &kp LC(LA(LG(M))) &none             &none             &none             &none
                                     &none             &none             &none             &none             &none           &none &none             &none             &none             &none
