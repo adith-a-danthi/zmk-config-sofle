@@ -7,7 +7,7 @@
 | Default | | QWERTY |
 | Lower | Left thumb | F-keys, numbers and symbols |
 | Raise | Right thumb | Arrows, page up and down, undo, cut, copy, paste, Bluetooth profiles |
-| Adjust | Both thumbs | Bluetooth profiles, RGB and external power |
+| Adjust | Both thumbs | Bluetooth profiles, RGB toggle, external power, Ctrl+Alt+Gui letter shortcuts and bootloader |
 
 The left encoder controls volume and mutes when pressed. The right one pages up and down.
 

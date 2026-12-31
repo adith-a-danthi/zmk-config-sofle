@@ -32,17 +32,17 @@
         default_layer {
             display-name = "default";
 // ------------------------------------------------------------------------------------------------------------
-// |   `   |  1  |  2  |  3   |  4   |  5   |                   |  6   |  7    |  8    |  9   |   0   |       |
-// |  ESC  |  Q  |  W  |  E   |  R   |  T   |                   |  Y   |  U    |  I    |  O   |   P   | BKSPC |
-// |  TAB  |  A  |  S  |  D   |  F   |  G   |                   |  H   |  J    |  K    |  L   |   ;   |   '   |
+// |  ESC  |  1  |  2  |  3   |  4   |  5   |                   |  6   |  7    |  8    |  9   |   0   | S+G+S |
+// |  TAB  |  Q  |  W  |  E   |  R   |  T   |                   |  Y   |  U    |  I    |  O   |   P   | BKSPC |
+// | CTRL  |  A  |  S  |  D   |  F   |  G   |                   |  H   |  J    |  K    |  L   |   ;   |   '   |
 // | SHIFT |  Z  |  X  |  C   |  V   |  B   |  MUTE  |  |       |  N   |  M    |  ,    |  .   |   /   | SHIFT |
-//               | GUI | ALT  | CTRL | LOWER|  ENTER |  | SPACE | RAISE| CTRL  | ALT   | GUI  |
+//               | CAPS | ALT | GUI  | LOWER|  SPACE |  | SPACE | RAISE| ENTER | ALT   | GUI  |
             bindings = <
-&kp GRAVE &kp N1 &kp N2   &kp N3   &kp N4    &kp N5                           &kp N6 &kp N7    &kp N8    &kp N9   &kp N0   &none
-&kp ESC   &kp Q  &kp W    &kp E    &kp R     &kp T                            &kp Y  &kp U     &kp I     &kp O    &kp P    &kp BSPC
-&kp TAB   &kp A  &kp S    &kp D    &kp F     &kp G                            &kp H  &kp J     &kp K     &kp L    &kp SEMI &kp SQT
-&kp LSHFT &kp Z  &kp X    &kp C    &kp V     &kp B      &kp C_MUTE &none      &kp N  &kp M     &kp COMMA &kp DOT  &kp FSLH &kp RSHFT
-                 &kp LGUI &kp LALT &kp LCTRL &mo LOWER  &kp RET    &kp SPACE  &mo RAISE  &kp RCTRL &kp RALT  &kp RGUI
+&kp ESC   &kp N1 &kp N2   &kp N3   &kp N4   &kp N5                         &kp N6    &kp N7  &kp N8    &kp N9   &kp N0   &kp LS(LG(S))
+&kp TAB   &kp Q  &kp W    &kp E    &kp R    &kp T                          &kp Y     &kp U   &kp I     &kp O    &kp P    &kp BSPC
+&kp LCTRL &kp A  &kp S    &kp D    &kp F    &kp G                          &kp H     &kp J   &kp K     &kp L    &kp SEMI &kp SQT
+&kp LSHFT &kp Z  &kp X    &kp C    &kp V    &kp B     &kp C_MUTE &none     &kp N     &kp M   &kp COMMA &kp DOT  &kp FSLH &kp RSHFT
+                 &kp CLCK &kp LALT &kp LGUI &mo LOWER &kp SPACE  &kp SPACE &mo RAISE &kp RET &kp RALT  &kp RGUI
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;
@@ -71,36 +71,37 @@
         raise_layer {
             display-name = "raise";
 // ------------------------------------------------------------------------------------------------------------
-// | BTCLR | BT1  | BT2  |  BT3  |  BT4  |  BT5 |                |      |      |       |      |       |       |
-// |       | INS  | PSCR | GUI   |       |      |                | PGUP |      |   ^   |      |       |       |
-// |       | ALT  | CTRL | SHIFT |       | CAPS |                | PGDN |   <- |   v   |  ->  |  DEL  | BKSPC |
-// |       | UNDO | CUT  | COPY  | PASTE |      |      |  |      |      |      |       |      |       |       |
+// |       | BT1  | BT2  |  BT3  |  BT4  |  BT5 |                |      |      |       |      |       |        |
+// |       | INS  | PSCR | MENU  | HOME  |      |                | PGUP | C+<- |   ^   | C+-> |   0   | C+BKSP |
+// |       | ALT  | CTRL | SHIFT | END   | CAPS |                | PGDN |   <- |   v   |  ->  |  DEL  | BKSPC  |
+// |       | UNDO | CUT  | COPY  | PASTE |      |      |  |      |      | PREV | PLAY  | NEXT |       |        |
 //                |      |       |       |      |      |  |      |      |      |       |      |
             bindings = <
-&bt BT_CLR &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4                  &trans    &trans    &trans   &trans    &trans  &trans
-&trans     &kp INS      &kp PSCRN    &kp K_CMENU  &trans       &trans                        &kp PG_UP &trans    &kp UP   &trans    &kp N0  &trans
-&trans     &kp LALT     &kp LCTRL    &kp LSHFT    &trans       &kp CLCK                      &kp PG_DN &kp LEFT  &kp DOWN &kp RIGHT &kp DEL &kp BSPC
-&trans     &kp K_UNDO   &kp K_CUT    &kp K_COPY   &kp K_PASTE  &trans        &trans  &trans  &trans    &trans    &trans   &trans    &trans  &trans
-                        &trans       &trans       &trans       &trans        &trans  &trans  &trans    &trans    &trans   &trans
+&trans &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4               &trans    &trans       &trans   &trans        &trans  &trans
+&trans &kp INS      &kp PSCRN    &kp K_CMENU  &kp HOME     &trans                     &kp PG_UP &kp LC(LEFT) &kp UP   &kp LC(RIGHT) &kp N0  &kp LC(BSPC)
+&trans &kp LALT     &kp LCTRL    &kp LSHFT    &kp END      &kp CLCK                   &kp PG_DN &kp LEFT     &kp DOWN &kp RIGHT     &kp DEL &kp BSPC
+&trans &kp K_UNDO   &kp K_CUT    &kp K_COPY   &kp K_PASTE  &trans       &trans &trans &trans    &kp C_PREV   &kp C_PP &kp C_NEXT    &trans  &trans
+                    &trans       &trans       &trans       &trans       &trans &trans &trans    &trans       &trans   &trans
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;
         };
 
         adjust_layer {
-// ----------------------------------------------------------------------------------------------------------------------------
-// | BTCLR  |  BT1    |  BT2    |   BT3   |   BT4   |   BT5   |                  |      |      |       |      |       |       |
-// | EXTPWR | RGB_HUD | RGB_HUI | RGB_SAD | RGB_SAI | RGB_EFF |                  |      |      |       |      |       |       |
-// |        | RGB_BRD | RGB_BRI |         |         |         |                  |      |      |       |      |       |       |
-// |        |         |         |         |         |         | RGB_TOG | |      |      |      |       |      |       |       |
-//                    |         |         |         |         |         | |      |      |      |       |      |
+// ------------------------------------------------------------------------------------------------------------
+// CAG+x sends Ctrl+Alt+Gui+x
+// | BTCLR  |  BT1  |  BT2  |  BT3  |  BT4  |  BT5  |                 |       |       |       |       |       | BOOT |
+// | EXTPWR | CAG+Q | CAG+W | CAG+E | CAG+R | CAG+T |                 |       |       | CAG+I | CAG+O | CAG+P |      |
+// |        | CAG+A | CAG+S | CAG+D | CAG+F | CAG+G |                 | CAG+H |       |       |       |       |      |
+// |        | CAG+Z |       | CAG+C | CAG+V | CAG+B | RGB_TOG | |     | CAG+N | CAG+M |       |       |       |      |
+//                  |       |       |       |       |         | |     |       |       |       |       |
             display-name = "adjust";
             bindings = <
-&bt BT_CLR        &bt BT_SEL 0    &bt BT_SEL 1    &bt BT_SEL 2    &bt BT_SEL 3    &bt BT_SEL 4                            &none &none &none &none &none &none
-&ext_power EP_TOG &rgb_ug RGB_HUD &rgb_ug RGB_HUI &rgb_ug RGB_SAD &rgb_ug RGB_SAI &rgb_ug RGB_EFF                         &none &none &none &none &none &none
-&none             &rgb_ug RGB_BRD &rgb_ug RGB_BRI &none           &none           &none                                   &none &none &none &none &none &none
-&none             &none           &none           &none           &none           &none            &rgb_ug RGB_TOG &none  &none &none &none &none &none &none
-                                  &none           &none           &none           &none            &none           &none  &none &none &none &none
+&bt BT_CLR        &bt BT_SEL 0      &bt BT_SEL 1      &bt BT_SEL 2      &bt BT_SEL 3      &bt BT_SEL 4                            &none             &none             &none             &none             &none             &bootloader
+&ext_power EP_TOG &kp LC(LA(LG(Q))) &kp LC(LA(LG(W))) &kp LC(LA(LG(E))) &kp LC(LA(LG(R))) &kp LC(LA(LG(T)))                       &none             &none             &kp LC(LA(LG(I))) &kp LC(LA(LG(O))) &kp LC(LA(LG(P))) &none
+&trans            &kp LC(LA(LG(A))) &kp LC(LA(LG(S))) &kp LC(LA(LG(D))) &kp LC(LA(LG(F))) &kp LC(LA(LG(G)))                       &kp LC(LA(LG(H))) &none             &none             &none             &none             &none
+&trans            &kp LC(LA(LG(Z))) &none             &kp LC(LA(LG(C))) &kp LC(LA(LG(V))) &kp LC(LA(LG(B))) &rgb_ug RGB_TOG &none &kp LC(LA(LG(N))) &kp LC(LA(LG(M))) &none             &none             &none             &none
+                                    &none             &none             &none             &none             &none           &none &none             &none             &none             &none
             >;
         };
 
