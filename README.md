@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/keyboard-dark.svg">
+  <img src="./assets/keyboard-light.svg" width="100%" alt="A Sofle split keyboard typing: Sofle keymap. nice!nano &amp; nice!view.">
+</picture>
+
 [ZMK](https://zmk.dev) config for a wireless Sofle with nice!nano v2 controllers and nice!view displays running [nice-view-gem](https://github.com/M165437/nice-view-gem). ZMK Studio is enabled on the left half.
 
 ## Layers
