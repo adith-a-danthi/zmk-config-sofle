@@ -91,16 +91,16 @@
 // ------------------------------------------------------------------------------------------------------------
 // CAG+x sends Ctrl+Alt+Gui+x
 // | BTCLR  |  BT1  |  BT2  |  BT3  |  BT4  |  BT5  |                 |       |       |       |       |       | BOOT |
-// | EXTPWR | CAG+Q | CAG+W | CAG+E | CAG+R | CAG+T |                 |       |       | CAG+I | CAG+O | CAG+P |      |
-// |        | CAG+A | CAG+S | CAG+D | CAG+F | CAG+G |                 | CAG+H |       |       |       |       |      |
-// |        | CAG+Z |       | CAG+C | CAG+V | CAG+B | RGB_TOG | |     | CAG+N | CAG+M |       |       |       |      |
+// | EXTPWR | CAG+Q | CAG+W | CAG+E | CAG+R | CAG+T |                 | CAG+Y | CAG+U | CAG+I | CAG+O | CAG+P |      |
+// |        | CAG+A | CAG+S | CAG+D | CAG+F | CAG+G |                 | CAG+H | CAG+J | CAG+K | CAG+L |       |      |
+// |        | CAG+Z | CAG+X | CAG+C | CAG+V | CAG+B | RGB_TOG | |     | CAG+N | CAG+M |       |       |       |      |
 //                  |       |       |       |       |         | |     |       |       |       |       |
             display-name = "adjust";
             bindings = <
 &bt BT_CLR        &bt BT_SEL 0      &bt BT_SEL 1      &bt BT_SEL 2      &bt BT_SEL 3      &bt BT_SEL 4                            &none             &none             &none             &none             &none             &bootloader
-&ext_power EP_TOG &kp LC(LA(LG(Q))) &kp LC(LA(LG(W))) &kp LC(LA(LG(E))) &kp LC(LA(LG(R))) &kp LC(LA(LG(T)))                       &none             &none             &kp LC(LA(LG(I))) &kp LC(LA(LG(O))) &kp LC(LA(LG(P))) &none
-&trans            &kp LC(LA(LG(A))) &kp LC(LA(LG(S))) &kp LC(LA(LG(D))) &kp LC(LA(LG(F))) &kp LC(LA(LG(G)))                       &kp LC(LA(LG(H))) &none             &none             &none             &none             &none
-&trans            &kp LC(LA(LG(Z))) &none             &kp LC(LA(LG(C))) &kp LC(LA(LG(V))) &kp LC(LA(LG(B))) &rgb_ug RGB_TOG &none &kp LC(LA(LG(N))) &kp LC(LA(LG(M))) &none             &none             &none             &none
+&ext_power EP_TOG &kp LC(LA(LG(Q))) &kp LC(LA(LG(W))) &kp LC(LA(LG(E))) &kp LC(LA(LG(R))) &kp LC(LA(LG(T)))                       &kp LC(LA(LG(Y))) &kp LC(LA(LG(U))) &kp LC(LA(LG(I))) &kp LC(LA(LG(O))) &kp LC(LA(LG(P))) &none
+&trans            &kp LC(LA(LG(A))) &kp LC(LA(LG(S))) &kp LC(LA(LG(D))) &kp LC(LA(LG(F))) &kp LC(LA(LG(G)))                       &kp LC(LA(LG(H))) &kp LC(LA(LG(J))) &kp LC(LA(LG(K))) &kp LC(LA(LG(L))) &none             &none
+&trans            &kp LC(LA(LG(Z))) &kp LC(LA(LG(X))) &kp LC(LA(LG(C))) &kp LC(LA(LG(V))) &kp LC(LA(LG(B))) &rgb_ug RGB_TOG &none &kp LC(LA(LG(N))) &kp LC(LA(LG(M))) &none             &none             &none             &none
                                     &none             &none             &none             &none             &none           &none &none             &none             &none             &none
             >;
         };
