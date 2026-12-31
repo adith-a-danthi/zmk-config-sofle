@@ -4,10 +4,14 @@
 
 | Layer | Hold | What's on it |
 | :-- | :-- | :-- |
-| Default | | QWERTY |
+| Mac | | QWERTY |
+| Win | Toggle with Adjust + Backspace | Same as Mac, with the Windows screenshot shortcut |
 | Lower | Left thumb | F-keys, numbers and symbols |
-| Raise | Right thumb | Arrows, page up and down, undo, cut, copy, paste, Bluetooth profiles |
-| Adjust | Both thumbs | Bluetooth profiles, external power, Ctrl+Alt+Gui letter shortcuts and bootloader |
+| Raise | Right thumb | Arrows, page up and down, word and line jumps, undo, cut, copy, paste, media keys, Bluetooth profiles |
+| Raise win | Right thumb, in Windows mode | Windows versions of the Raise shortcuts |
+| Adjust | Both thumbs | Bluetooth profiles, external power, Ctrl+Alt+Gui letter shortcuts, Windows mode toggle and bootloader |
+
+The keyboard starts in Mac mode. The left display shows the active layer, so it reads MAC or WIN when no layer key is held.
 
 The left encoder controls volume and mutes when pressed. The right one controls brightness and plays or pauses when pressed. While Raise is held, it pages up and down.
 
