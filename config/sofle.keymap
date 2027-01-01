@@ -38,7 +38,7 @@
         compatible = "zmk,keymap";
 
         default_layer {
-            display-name = "mac";
+            display-name = "base";
 // ------------------------------------------------------------------------------------------------------------
 // |  ESC  |  1  |  2  |  3   |  4   |  5   |                   |  6   |  7    |  8    |  9   |   0   | S+G+2 |
 // |  TAB  |  Q  |  W  |  E   |  R   |  T   |                   |  Y   |  U    |  I    |  O   |   P   | BKSPC |
@@ -58,7 +58,7 @@
 
         // Windows mode, toggled from the adjust layer. Everything else falls through to the base layer.
         win_layer {
-            display-name = "win";
+            display-name = "base";
 // ------------------------------------------------------------------------------------------------------------
 // |       |     |     |      |      |      |                   |      |       |       |      |       | S+G+S |
 // |       |     |     |      |      |      |                   |      |       |       |      |       |       |
@@ -115,7 +115,7 @@
 
         // Windows versions of the raise shortcuts. Everything else falls through to raise.
         raise_win_layer {
-            display-name = "raise win";
+            display-name = "raise";
 // ------------------------------------------------------------------------------------------------------------
 // |       |      |      |       |       |      |                |      |      |       |      |       |        |
 // |       |      |      |       | HOME  |      |                |      | C+<- |       | C+-> |       | C+BKSP |
