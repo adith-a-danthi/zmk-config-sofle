@@ -1,0 +1,46 @@
+if SHIELD_NICE_VIEW_MOON
+
+config LV_Z_VDB_SIZE
+    default 100
+
+config LV_DPI_DEF
+    default 161
+
+config LV_Z_BITS_PER_PIXEL
+    default 1
+
+choice LV_COLOR_DEPTH
+    default LV_COLOR_DEPTH_1
+endchoice
+
+choice ZMK_DISPLAY_WORK_QUEUE
+    default ZMK_DISPLAY_WORK_QUEUE_DEDICATED
+endchoice
+
+choice ZMK_DISPLAY_STATUS_SCREEN
+    default ZMK_DISPLAY_STATUS_SCREEN_CUSTOM
+endchoice
+
+config LV_Z_MEM_POOL_SIZE
+    default 4096 if ZMK_DISPLAY_STATUS_SCREEN_CUSTOM
+
+config ZMK_DISPLAY_STATUS_SCREEN_CUSTOM
+    imply NICE_VIEW_MOON_STATUS
+
+config NICE_VIEW_MOON_STATUS
+    bool "Moon status screen"
+    select LV_USE_IMG
+
+config NICE_VIEW_MOON_LIGHT
+    bool "Draw dark on a light background"
+
+config NICE_VIEW_MOON_WINDOWS_LAYER
+    int "Layer that shows the Windows logo while it's active, or -1 for none"
+    default -1
+
+config NICE_VIEW_MOON_LOW_BATTERY
+    int "Battery percentage at which the moon on the peripheral goes dark"
+    range 0 100
+    default 20
+
+endif # SHIELD_NICE_VIEW_MOON
