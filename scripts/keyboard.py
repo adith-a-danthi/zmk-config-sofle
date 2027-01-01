@@ -11,11 +11,11 @@
 # ///
 """Draws the README header: a Sofle that types PHRASES using this keymap.
 
-    git clone --branch v0.3.0 https://github.com/M165437/nice-view-gem path/to/nice-view-gem
-    uv run scripts/keyboard.py Poppins-SemiBold.ttf Poppins-Medium.ttf path/to/nice-view-gem
+    uv run scripts/keyboard.py Poppins-SemiBold.ttf Poppins-Medium.ttf
 
 Writes assets/keyboard-dark.svg and assets/keyboard-light.svg. Text is outlined
-because GitHub serves SVGs as images, which cannot load web fonts.
+because GitHub serves SVGs as images, which cannot load web fonts. Needs a C
+compiler to draw the displays.
 """
 
 import random
@@ -24,7 +24,7 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import NamedTuple, Protocol, cast
 
-import nice_view_gem
+import nice_view_moon
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
@@ -78,7 +78,7 @@ RIGHT = [
 ]
 LEFT_THUMB = ["caps", "alt", "gui", "lower", "space"]
 RIGHT_THUMB = ["space", "raise", "enter", "alt", "gui"]
-LAYER_NAMES = ["MAC", "LOWER"]  # display-name, as nice-view-gem shows it
+LAYER_NAMES = ["base", "lower"]  # display-name in config/sofle.keymap
 
 WIDTH, HEIGHT = 880, 478
 U = 52  # key pitch
@@ -376,7 +376,7 @@ def keyboard_half(
     out.extend(key_grid_art(side, c, medium, names))
     out.extend(thumb_art(side, c, medium, names))
 
-    # nice!view running nice-view-gem, and the rotary encoder.
+    # nice!view running nice_view_moon, and the rotary encoder.
     ox, ow = place(5.98 * U, side, 50), 50
     out.append(
         f'<rect x="{ox:g}" y="{0.27 * U:g}" width="{ow}" height="110" rx="5" fill="{c["screen"]}"/>'
@@ -410,29 +410,23 @@ def visible(name: str, start: float, end: float, total: float) -> str:
     return f"{keyframes}.{name}{{animation-name:{name}}}"
 
 
-def pixels(lit: nice_view_gem.Pixels, attrs: str = "") -> str:
-    return f'<path{attrs} d="{nice_view_gem.path(lit)}"/>'
+def pixels(lit: nice_view_moon.Pixels, attrs: str = "") -> str:
+    return f'<path{attrs} d="{nice_view_moon.path(lit)}"/>'
 
 
-def build(theme: str, bold: Face, medium: Face, gem: nice_view_gem.Gem) -> str:
+def build(theme: str, bold: Face, medium: Face) -> str:
     c = THEMES[theme]
     presses, glyphs, caret, lower, total = timeline()
     css, names = key_animations(presses, total)
 
     css += [windows("l0", lower, 0, 1, total), windows("l1", lower, 1, 0, total)]
 
-    left = pixels(gem.status(95) | gem.wpm_frame() | gem.profiles())
-    for n, name in enumerate(LAYER_NAMES):
-        left += pixels(gem.layer(name), f' class="l{n}"')
-    releases = [b for k, v in presses.items() if k != "L:lower" for _, b in v]
-    typed = max(b for p, _, b, _ in glyphs if p == 0) + 1  # still frame
-    for n, (a, b, history) in enumerate(nice_view_gem.wpm_history(releases, total)):
-        css.append(visible(f"w{n}", a, b, total))
-        rest = "" if a <= typed < b else ' opacity="0"'
-        left += pixels(gem.wpm(history), f' class="t w{n}"{rest}')
-    # The right half only shows its own status and, with the animation turned
-    # off in sofle.conf, one frame of the crystal.
-    screens = {"L": left, "R": pixels(gem.status(100) | gem.crystal(1))}
+    layers = [nice_view_moon.left(name, battery=95) for name in LAYER_NAMES]
+    shared = set.intersection(*layers)
+    left = pixels(shared)
+    for n, layer in enumerate(layers):
+        left += pixels(layer - shared, f' class="l{n}"')
+    screens = {"L": left, "R": pixels(nice_view_moon.right(battery=90))}
 
     offsets = [
         [bold.advance(p[:i], TEXT_SIZE) for i in range(len(p) + 1)] for p in PHRASES
@@ -482,16 +476,13 @@ def build(theme: str, bold: Face, medium: Face, gem: nice_view_gem.Gem) -> str:
 
 
 def main() -> None:
-    if len(sys.argv) != 4:
+    if len(sys.argv) != 3:
         sys.exit(__doc__)
     bold, medium = Face(sys.argv[1]), Face(sys.argv[2])
-    gem = nice_view_gem.Gem(sys.argv[3])
     assets = Path(__file__).resolve().parent.parent / "assets"
     assets.mkdir(exist_ok=True)
     for theme in THEMES:
-        _ = (assets / f"keyboard-{theme}.svg").write_text(
-            build(theme, bold, medium, gem)
-        )
+        _ = (assets / f"keyboard-{theme}.svg").write_text(build(theme, bold, medium))
 
 
 if __name__ == "__main__":
