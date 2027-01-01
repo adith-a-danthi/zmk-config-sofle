@@ -30,12 +30,13 @@ LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
 #include <zmk/usb.h>
 #endif
 
+// The panel shows LVGL's black as a light pixel and its white as a dark one.
 #if IS_ENABLED(CONFIG_NICE_VIEW_MOON_LIGHT)
-#define LIT 0x00
-#define UNLIT 0xff
-#else
 #define LIT 0xff
 #define UNLIT 0x00
+#else
+#define LIT 0x00
+#define UNLIT 0xff
 #endif
 
 #define PALETTE_SIZE 8
