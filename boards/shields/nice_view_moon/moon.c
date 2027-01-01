@@ -9,7 +9,6 @@
 #define MOON_X 34
 #define MOON_Y 51
 
-#define LARGE_ADVANCE 10
 #define SMALL_ADVANCE 6
 
 // Portrait coordinates, with the top of the screen on the right edge of the panel.
@@ -31,13 +30,6 @@ static void fill_rect(uint8_t *buffer, int x, int y, int width, int height) {
             set_pixel(buffer, x + column, y + row, true);
         }
     }
-}
-
-static void outline_rect(uint8_t *buffer, int x, int y, int width, int height) {
-    fill_rect(buffer, x, y, width, 1);
-    fill_rect(buffer, x, y + height - 1, width, 1);
-    fill_rect(buffer, x, y, 1, height);
-    fill_rect(buffer, x + width - 1, y, 1, height);
 }
 
 static void draw_bits(uint8_t *buffer, int x, int y, int width, int height, const uint8_t *data,
@@ -67,12 +59,6 @@ static int glyph_index(char c) {
     return found == NULL ? 0 : found - art_characters;
 }
 
-static void draw_large(uint8_t *buffer, int x, int y, const char *text, bool lit) {
-    for (; *text != '\0'; text++, x += LARGE_ADVANCE) {
-        draw_bits(buffer, x, y, 8, 12, art_font_large[glyph_index(*text)], lit);
-    }
-}
-
 static void draw_small(uint8_t *buffer, int x, int y, const char *text, bool lit) {
     for (; *text != '\0'; text++, x += SMALL_ADVANCE) {
         draw_bits(buffer, x, y, 5, 7, art_font_small[glyph_index(*text)], lit);
@@ -81,36 +67,57 @@ static void draw_small(uint8_t *buffer, int x, int y, const char *text, bool lit
 
 #if MOON_LEFT
 
-#define LARGE_MAX_CHARACTERS 6
+#define MEDIUM_ADVANCE 7
+#define MEDIUM_BOLD_ADVANCE 8
+#define MEDIUM_MAX_CHARACTERS 8
 #define SMALL_MAX_CHARACTERS 11
 #define PROFILE_COUNT 5
 
-static void draw_output(uint8_t *buffer, const struct moon_state *state) {
-    if (state->output == MOON_OUTPUT_USB) {
-        draw_bitmap(buffer, 3, 6, &art_usb, true);
-        return;
+static void draw_medium(uint8_t *buffer, int x, int y, const char *text, bool bold) {
+    for (; *text != '\0'; text++, x += bold ? MEDIUM_BOLD_ADVANCE : MEDIUM_ADVANCE) {
+        const uint8_t *glyph = art_font_medium[glyph_index(*text)];
+        draw_bits(buffer, x - 1, y, 7, 9, glyph, true);
+        if (bold) {
+            draw_bits(buffer, x, y, 7, 9, glyph, true);
+        }
     }
+}
 
-    draw_bitmap(buffer, 4, 5, &art_bluetooth, true);
-    if (state->output == MOON_OUTPUT_DISCONNECTED) {
-        draw_bitmap(buffer, 11, 8, &art_cross_small, true);
+static void outline_rect(uint8_t *buffer, int x, int y, int width, int height) {
+    fill_rect(buffer, x, y, width, 1);
+    fill_rect(buffer, x, y + height - 1, width, 1);
+    fill_rect(buffer, x, y, 1, height);
+    fill_rect(buffer, x + width - 1, y, 1, height);
+}
+
+static void draw_output(uint8_t *buffer, const struct moon_state *state) {
+    switch (state->output) {
+    case MOON_OUTPUT_USB:
+        draw_bitmap(buffer, 3, 3, &art_tile_usb, true);
+        break;
+    case MOON_OUTPUT_BLUETOOTH:
+        draw_bitmap(buffer, 3, 3, &art_tile_bluetooth, true);
+        break;
+    case MOON_OUTPUT_DISCONNECTED:
+        draw_bitmap(buffer, 3, 3, &art_bluetooth_off, true);
+        break;
     }
 }
 
 static void draw_battery(uint8_t *buffer, const struct moon_state *state) {
-    outline_rect(buffer, 49, 5, 14, 9);
-    fill_rect(buffer, 63, 8, 1, 3);
-
+    fill_rect(buffer, 63, 7, 1, 5);
     if (state->charging) {
-        draw_bitmap(buffer, 53, 6, &art_bolt, true);
+        fill_rect(buffer, 46, 4, 17, 11);
+        draw_bitmap(buffer, 52, 5, &art_bolt, false);
     } else {
-        fill_rect(buffer, 51, 7, 1 + (state->battery * 9 + 50) / 100, 5);
+        outline_rect(buffer, 46, 4, 17, 11);
+        fill_rect(buffer, 48, 6, 1 + (state->battery * 12 + 50) / 100, 7);
     }
 
     // There's no room for the percent sign at 100.
     char text[6];
     snprintf(text, sizeof(text), state->battery < 100 ? "%u%%" : "%u", state->battery);
-    draw_small(buffer, 48 - (int)strlen(text) * SMALL_ADVANCE, 6, text, true);
+    draw_medium(buffer, 44 - (int)strlen(text) * MEDIUM_ADVANCE, 5, text, false);
 }
 
 static void draw_layer(uint8_t *buffer, const struct moon_state *state) {
@@ -122,10 +129,10 @@ static void draw_layer(uint8_t *buffer, const struct moon_state *state) {
     }
 
     int length = strlen(text);
-    if (length <= LARGE_MAX_CHARACTERS) {
-        draw_large(buffer, (WIDTH - (length * LARGE_ADVANCE - 2)) / 2, 134, text, true);
+    if (length <= MEDIUM_MAX_CHARACTERS) {
+        draw_medium(buffer, (WIDTH - (length * MEDIUM_BOLD_ADVANCE - 1)) / 2, 137, text, true);
     } else {
-        draw_small(buffer, (WIDTH - (length * SMALL_ADVANCE - 1)) / 2, 137, text, true);
+        draw_small(buffer, (WIDTH - (length * SMALL_ADVANCE - 1)) / 2, 138, text, true);
     }
 }
 
@@ -141,7 +148,7 @@ void moon_draw(uint8_t buffer[MOON_BUFFER_SIZE], const struct moon_state *state)
     draw_bitmap(buffer, 0, 0, &art_waves_left, true);
 
     if (state->windows) {
-        draw_bitmap(buffer, MOON_X - 9, MOON_Y - 9, &art_logo_windows, false);
+        draw_bitmap(buffer, MOON_X - 8, MOON_Y - 8, &art_logo_windows, false);
     } else {
         draw_bitmap(buffer, MOON_X - art_logo_mac.width / 2, MOON_Y - 12, &art_logo_mac, false);
     }
@@ -154,21 +161,29 @@ void moon_draw(uint8_t buffer[MOON_BUFFER_SIZE], const struct moon_state *state)
 
 #else
 
+#define LARGE_ADVANCE 10
+
+static void draw_large(uint8_t *buffer, int x, int y, const char *text, bool lit) {
+    for (; *text != '\0'; text++, x += LARGE_ADVANCE) {
+        draw_bits(buffer, x, y, 8, 12, art_font_large[glyph_index(*text)], lit);
+    }
+}
+
 static void draw_link(uint8_t *buffer, const struct moon_state *state) {
+    int center = state->charging ? 26 : 34;
+
     if (state->connected) {
-        int x = state->charging ? 20 : 26;
-        outline_rect(buffer, x, 6, 6, 7);
-        outline_rect(buffer, x + 10, 6, 6, 7);
-        fill_rect(buffer, x + 5, 9, 6, 1);
+        draw_bitmap(buffer, center - 14, 4, &art_half_left, true);
+        draw_bitmap(buffer, center + 3, 4, &art_half_right, true);
+        fill_rect(buffer, center - 2, 8, 4, 1);
     } else {
-        int x = state->charging ? 16 : 22;
-        outline_rect(buffer, x, 6, 6, 7);
-        outline_rect(buffer, x + 18, 6, 6, 7);
-        draw_bitmap(buffer, x + 8, 6, &art_cross, true);
+        draw_bitmap(buffer, center - 17, 4, &art_half_left, true);
+        draw_bitmap(buffer, center + 6, 4, &art_half_right_faded, true);
+        draw_bitmap(buffer, center - 3, 6, &art_cross, true);
     }
 
     if (state->charging) {
-        draw_bitmap(buffer, state->connected ? 42 : 46, 6, &art_bolt, true);
+        draw_bitmap(buffer, 50, 5, &art_bolt, true);
     }
 }
 
