@@ -25,7 +25,7 @@ shield: sofle_left nice_view_adapter nice_view_moon
 | `CONFIG_NICE_VIEW_MOON_LOW_BATTERY` | `20` | Battery percentage at which the moon goes dark |
 | `CONFIG_NICE_VIEW_MOON_LIGHT` | `n` | Draw dark on a light background |
 
-Layer names up to six characters use the large font. Longer ones use the small font and are cut off after eleven.
+Layer names up to eight characters are bold. Longer ones use a smaller font and are cut off after eleven.
 
 ## Credits
 
